@@ -1,0 +1,34 @@
+name: Duseb site
+on:
+  push:
+    paths: ['projects/duseb-site/**', '.github/workflows/duseb-site.yml']
+  pull_request:
+    paths: ['projects/duseb-site/**', '.github/workflows/duseb-site.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  container:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build and test the production image
+        working-directory: projects/duseb-site
+        run: docker build -t duseb-site:test .
+      - name: Check routes, assets and build isolation
+        run: |
+          docker run -d --name duseb -p 127.0.0.1:18080:8080 duseb-site:test
+          trap 'docker logs duseb' EXIT
+          base=http://127.0.0.1:18080
+          curl -fsS --retry 8 --retry-connrefused --retry-delay 1 "$base/" | grep -F 'https://duseb.pro/'
+          for path in partners/ robots.txt sitemap.xml assets/duseb-social.png motion.js home.css; do
+            test "$(curl -sS -o /dev/null -w '%{http_code}' "$base/$path")" = 200
+          done
+          for path in package.json Dockerfile .git/config missing-page; do
+            test "$(curl -sS -o /dev/null -w '%{http_code}' "$base/$path")" = 404
+          done

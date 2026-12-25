@@ -1,0 +1,9 @@
+*
+!Caddyfile
+!package.json
+!build.mjs
+!src/
+!test/
+**/.*
+**/*.pem
+**/*.key

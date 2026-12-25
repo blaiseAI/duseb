@@ -1,0 +1,270 @@
+.opening {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.opening canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.wrap {
+  padding: 8vw var(--g);
+}
+.row {
+  gap: 6vw;
+}
+.row > div {
+  flex: 1;
+  min-width: 0;
+}
+.story p,
+.practice p,
+.bio p {
+  color: var(--text);
+  margin: 1em 0;
+  max-width: 44ch;
+}
+.story small {
+  display: block;
+  margin-bottom: 22px;
+}
+.art img {
+  height: auto;
+  display: block;
+  width: 100%;
+  box-shadow: 0 14px 40px #221d1626;
+  border-radius: 0.45vw;
+}
+.art {
+  padding: 4.5vw 3.5vw;
+  background-size: cover;
+  background-position: center;
+  margin: 0 0 34px;
+}
+.story {
+  border-top: 1px solid var(--chip13, #c9bfb3);
+  padding-top: 5vw;
+}
+.story .row {
+  align-items: flex-start;
+  gap: 3.4vw;
+}
+.story h2 {
+  margin-bottom: 4vw;
+}
+.story h3 {
+  font-size: 3.45vw;
+}
+.story a {
+  margin-top: 9px;
+}
+.credit {
+  font-size: 15px;
+  color: var(--text);
+  margin: 18px 0 0;
+}
+.art.dark {
+  background: #353a39;
+}
+@media (max-width: 720px) {
+  .wrap {
+    padding: 68px var(--g);
+  }
+  .row {
+    display: block;
+  }
+  .story .row > div + div {
+    margin-top: 50px;
+  }
+  .story h2 {
+    margin-bottom: 36px;
+  }
+  .art {
+    padding: 9vw 5vw;
+    margin-bottom: 22px;
+  }
+  .story h3 {
+    font-size: 8.6vw;
+  }
+  .story small {
+    margin-bottom: 14px;
+  }
+  .credit {
+    font-size: 14px;
+  }
+}
+.story .plot {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 3.4vw;
+  margin-top: 5vw;
+  padding-top: 5vw;
+  border-top: 1px solid #c9bfb3;
+}
+.plot .art {
+  margin: 0;
+  background: #d9ddca;
+}
+@media (max-width: 720px) {
+  .story .plot {
+    display: block;
+    margin-top: 48px;
+    padding-top: 48px;
+  }
+  .plot .art {
+    margin-bottom: 22px;
+  }
+}
+.practice {
+  background: var(--ivory);
+}
+.practice .row {
+  align-items: start;
+}
+.practice h2 {
+  max-width: 9em;
+}
+.practice p {
+  max-width: 39ch;
+}
+.practice dl {
+  margin: 5vw 0 0;
+}
+.practice dl div {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  align-items: baseline;
+  padding: 2.1vw 0;
+  border-top: 1px solid #b8a998;
+}
+.practice dt {
+  font: 400 3.6vw var(--display);
+  letter-spacing: -0.045em;
+}
+.practice dd {
+  margin: 0;
+}
+.bio {
+  align-items: start;
+}
+.bio h3 {
+  margin-bottom: 0.7em;
+}
+.bio p {
+  max-width: 38ch;
+}
+footer {
+  position: relative;
+  background: var(--ink);
+  color: var(--paper);
+  overflow: hidden;
+}
+footer .lines {
+  position: absolute;
+  width: 49%;
+  top: -11%;
+  right: -12%;
+  color: var(--accent);
+}
+footer .base {
+  background: var(--ink);
+  padding: 30px var(--g);
+  position: relative;
+  border-top: 1px solid #ffffff35;
+  font-size: 16px;
+}
+footer p {
+  max-width: 37ch;
+  margin: 24px 0 36px;
+}
+footer .btn {
+  background: var(--paper);
+  color: var(--ink);
+}
+footer .line {
+  margin-left: 24px;
+}
+.base div {
+  width: 106px;
+}
+@media (max-width: 720px) {
+  .practice dl {
+    margin-top: 40px;
+  }
+  .practice dl div {
+    display: block;
+    padding: 24px 0;
+  }
+  .practice dt {
+    font-size: 8.5vw;
+  }
+  .practice dd {
+    margin-top: 8px;
+  }
+  .bio > div + div {
+    margin-top: 54px;
+  }
+  footer .lines {
+    width: 28%;
+    right: -14%;
+    top: 1%;
+  }
+  footer h2 {
+    font-size: 9vw;
+  }
+  footer p {
+    max-width: 90%;
+  }
+  footer .line {
+    font-size: 14px;
+    margin-left: 14px;
+  }
+  footer .base {
+    font-size: 14px;
+  }
+  .base div {
+    width: 88px;
+  }
+}
+.invite {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5vw;
+}
+.invite figure {
+  width: 22%;
+  flex: none;
+}
+.invite h3 {
+  margin: 18px 0 12px;
+}
+.invite p {
+  color: var(--text);
+  margin-bottom: 20px;
+  max-width: 52ch;
+}
+@media (max-width: 720px) {
+  .invite {
+    display: block;
+    padding-block: 50px !important;
+  }
+  .invite figure {
+    width: 35%;
+    margin-bottom: 28px;
+  }
+}
+@media (min-width: 721px) {
+  footer p {
+    max-width: min(37ch, 53vw);
+  }
+}
+footer .lines {
+  pointer-events: none;
+}
