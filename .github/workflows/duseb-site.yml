@@ -25,7 +25,10 @@ jobs:
           docker run -d --name duseb -p 127.0.0.1:18080:8080 duseb-site:test
           trap 'docker logs duseb' EXIT
           base=http://127.0.0.1:18080
-          curl -fsS --retry 8 --retry-connrefused --retry-delay 1 "$base/" | grep -F 'https://duseb.pro/'
+          # Docker can reset the first connection while Caddy is still starting.
+          curl -fsS --retry 8 --retry-all-errors --retry-delay 1 --max-time 5 \
+            -o "$RUNNER_TEMP/home.html" "$base/"
+          grep -F 'https://duseb.pro/' "$RUNNER_TEMP/home.html"
           for path in partners/ robots.txt sitemap.xml assets/duseb-social.png motion.js home.css; do
             test "$(curl -sS -o /dev/null -w '%{http_code}' "$base/$path")" = 200
           done
