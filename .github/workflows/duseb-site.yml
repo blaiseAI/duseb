@@ -67,10 +67,17 @@ jobs:
               sys.exit("Coolify signing secret is missing.")
 
           # Sign only the push fields Coolify needs. Pin the deployment to this build.
+          with open(os.environ["GITHUB_EVENT_PATH"]) as event:
+              commits = json.load(event)["commits"]
           body = json.dumps({
               "ref": "refs/heads/main",
               "after": sha,
               "repository": {"full_name": repo},
+              "commits": [{
+                  "id": commit["id"],
+                  "message": commit["message"],
+                  **{k: commit.get(k, []) for k in ("added", "removed", "modified")},
+              } for commit in commits],
           }).encode()
           req = Request("https://coolify.duseb.pro/webhooks/source/github/events/manual",
               data=body, headers={
