@@ -24,3 +24,9 @@ The Dockerfile runs the tests and builds only the agency site. Caddy serves the 
 Point the apex A record at the Coolify server's public IPv4 address. Check any existing apex AAAA record routes to the same server over IPv6. Preserve mail records and existing product subdomains. Verify HTTPS on / and /partners/ after deployment and check /robots.txt and /sitemap.xml.
 
 Contact and referral buttons open email drafts to seblaise@duck.com. The calculator uses dollar amounts as examples. Confirm the inbox and referral terms before launch. There is no referral tracking or demo backend.
+
+## Automatic production deployments
+
+Every push to main runs the Duseb site workflow. After the container checks pass, the deploy job confirms the commit is still current and sends a signed push event to Coolify for that SHA. Pull requests and manual workflow runs never deploy. A successful job means Coolify queued the deployment. Check the duseb-site deployment log for the final container health result.
+
+Keep Auto Deploy enabled on the public-repository application so it accepts signed manual GitHub webhook events. Do not add a direct push webhook or a second deploy trigger. To rotate the signing key, update both the Coolify application’s GitHub Webhook Secret and the GitHub Actions secret `DUSEB_COOLIFY_WEBHOOK_SECRET`. Keep the key out of source control.
