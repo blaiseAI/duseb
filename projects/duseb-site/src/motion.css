@@ -1,0 +1,115 @@
+:root {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+/* Keep the original underline visible while the accent travels across it. */
+nav a:not(.btn),
+.line,
+footer a[href="#top"] {
+  position: relative;
+}
+:is(nav a:not(.btn), .line, footer a[href="#top"])::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 2px;
+  transform: scaleX(0);
+  transform-origin: right;
+  background: var(--accent);
+  pointer-events: none;
+}
+nav a:not(.btn)::after {
+  bottom: 6px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  :is(nav a:not(.btn), .line, footer a[href="#top"]):hover::after {
+    transform-origin: left;
+    transform: scaleX(1);
+  }
+  .btn:hover {
+    background: #41382f;
+  }
+  #contact .btn:hover {
+    background: var(--ivory);
+  }
+  .introduction small a:hover {
+    text-decoration: underline;
+  }
+  .qa summary:hover svg {
+    color: var(--accent);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* The headline and all controls are immediately available. */
+  .opening p {
+    animation: settle 500ms var(--ease-out);
+  }
+  .arriving {
+    animation: settle 500ms var(--ease-out);
+  }
+  .art img.arriving {
+    animation: print-in 600ms var(--ease-out);
+  }
+  .lines.arriving,
+  figure.arriving {
+    animation: ink-in 600ms var(--ease-out);
+  }
+
+  html:not([data-keyboard]) .btn {
+    transition: transform 160ms var(--ease-out);
+  }
+  html:not([data-keyboard]) .btn:active {
+    transform: scale(0.97);
+  }
+
+  html:not([data-keyboard]) .qa summary path:last-child {
+    transition: transform 180ms var(--ease-out);
+  }
+  html:not([data-keyboard]) .estimate input::-webkit-slider-thumb {
+    transition: transform 160ms var(--ease-out);
+  }
+  html:not([data-keyboard]) .estimate input:active::-webkit-slider-thumb {
+    transform: scale(1.12);
+  }
+  html:not([data-keyboard]) .estimate input::-moz-range-thumb {
+    transition: transform 160ms var(--ease-out);
+  }
+  html:not([data-keyboard]) .estimate input:active::-moz-range-thumb {
+    transform: scale(1.12);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    :is(nav a:not(.btn), .line, footer a[href="#top"])::after {
+      transition: transform 200ms var(--ease-out);
+    }
+  }
+}
+@keyframes settle {
+  from {
+    opacity: 0.72;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes print-in {
+  from {
+    opacity: 0.6;
+    transform: translateY(12px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes ink-in {
+  from {
+    opacity: 0.45;
+  }
+  to {
+    opacity: 1;
+  }
+}

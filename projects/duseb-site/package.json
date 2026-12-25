@@ -1,0 +1,11 @@
+{
+  "name": "duseb-site",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "dev": "python3 -m http.server 4173 --bind 127.0.0.1 --directory src",
+    "build": "node build.mjs",
+    "test": "node --test test/*.test.mjs",
+    "preview": "python3 -m http.server 4173 --bind 127.0.0.1 --directory out"
+  }
+}
